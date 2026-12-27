@@ -20,6 +20,8 @@ observability/scaling.
 └── .github/workflows/ci-cd.yml
 ```
 
+node --env-file=.env src/index.js
+
 ---
 
 ## Task 1 — Local Docker Compose

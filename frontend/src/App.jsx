@@ -8,6 +8,7 @@ export default function App() {
   const [items, setItems] = useState([]);
   const [name, setName] = useState("");
   const [error, setError] = useState(null);
+  const [redisStatus, setRedisStatus] = useState("");
 
   async function loadItems() {
     try {
@@ -41,6 +42,21 @@ export default function App() {
     }
   }
 
+  async function checkRedis() {
+    try {
+      const res = await fetch(`${API_BASE}/health/redis`);
+      const data = await res.json();
+
+      setRedisStatus(
+        data.status === "ok"
+          ? "Redis is working"
+          : `Redis error: ${data.error}`
+      );
+    } catch (err) {
+      setRedisStatus(`Redis error: ${err.message}`);
+    }
+  }
+
   return (
     <div style={{ fontFamily: "sans-serif", maxWidth: 480, margin: "40px auto" }}>
       <h1>Node + React + Postgres</h1>
@@ -48,6 +64,12 @@ export default function App() {
         API base: <code>{API_BASE}</code>
       </p>
       {error && <p style={{ color: "crimson" }}>{error}</p>}
+
+      <button type="button" onClick={checkRedis}>
+        Check Redis
+      </button>
+      <p>{redisStatus}</p>
+
       <form onSubmit={addItem} style={{ display: "flex", gap: 8, marginBottom: 16 }}>
         <input
           value={name}

@@ -1,0 +1,11 @@
+services:
+  frontend:
+    # image: frontend-nc
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: frontend-nc-run
+    ports:
+      - "5173:5173"
+    env_file:
+      - .env
